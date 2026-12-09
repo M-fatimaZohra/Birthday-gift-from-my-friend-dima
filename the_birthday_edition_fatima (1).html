@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>The Birthday Edition — Fatima</title>
+<style>
+:root{--ink:#171715;--paper:#f3efe6;--muted:#77746d;--gold:#b89a62;--line:rgba(23,23,21,.18);--white:#fffdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button{font:inherit}
+.page{max-width:900px;margin:auto;padding:22px}
+.topline{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ink);padding:8px 0 12px;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.cover{min-height:620px;display:flex;flex-direction:column;justify-content:space-between;padding:42px 0 30px;border-bottom:1px solid var(--ink);position:relative;overflow:hidden}
+.cover:after{content:"19";position:absolute;right:-12px;top:75px;font-family:Georgia,serif;font-size:clamp(220px,42vw,390px);line-height:1;color:rgba(184,154,98,.13);z-index:0}
+.kicker,.smallcaps{font-size:10px;letter-spacing:3px;text-transform:uppercase}
+.cover-main{position:relative;z-index:1}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(58px,12vw,116px);line-height:.84;letter-spacing:-5px;font-weight:400;margin:25px 0}
+h1 span{display:block;font-style:italic;color:#8c754e;margin-left:8%}
+.subtitle{font-family:Georgia,serif;font-size:clamp(16px,3vw,23px);max-width:500px;line-height:1.45}
+.cover-bottom{display:flex;justify-content:space-between;align-items:end;gap:20px;position:relative;z-index:1}
+.seal{width:86px;height:86px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;text-align:center;font-family:Georgia,serif;font-size:12px;line-height:1.2;transform:rotate(-10deg);color:#8c754e}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:24px}
+.section-head h2{font:400 clamp(29px,6vw,48px) Georgia,serif;margin:0;letter-spacing:-1px}
+.section-no{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.news-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:14px}
+.news-main,.news-side,.report-card,.archive,.interview,.award,.letter{border:1px solid var(--line);padding:22px;background:rgba(255,253,248,.38)}
+.news-main{background:var(--ink);color:var(--paper);padding:28px}
+.news-main .tag{color:var(--gold)}
+.news-main h3{font:400 clamp(32px,6vw,54px)/.98 Georgia,serif;margin:20px 0}
+.news-main p{color:#d1cabb;line-height:1.7;font-size:14px}
+.news-side{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.news-side h4{font:400 25px Georgia,serif;margin:12px 0}
+.news-side p{font-size:13px;line-height:1.6;color:var(--muted)}
+.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.report-card{padding:17px}
+.report-card .label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.report-card strong{display:block;font:400 21px Georgia,serif;margin-top:9px}
+.archive{background:var(--ink);color:var(--paper);padding:30px}
+.archive h3{font:400 clamp(34px,7vw,58px)/.98 Georgia,serif;margin:12px 0 20px;max-width:650px}
+.archive p{max-width:650px;line-height:1.8;color:#d4cec1;font-size:14px}
+.pullquote{font:italic 25px Georgia,serif;color:var(--gold);border-left:1px solid var(--gold);padding-left:18px;margin:30px 0 0}
+.qa{padding:18px 0;border-bottom:1px solid var(--line)}
+.qa:last-child{border:0}
+.qa .q{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.qa p{font:19px/1.5 Georgia,serif;margin:8px 0 0}
+.gift-room{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.gift{min-height:145px;border:1px solid var(--line);background:var(--white);padding:18px;text-align:left;cursor:pointer;transition:.2s;position:relative;color:var(--ink)}
+.gift:hover{transform:translateY(-3px);border-color:var(--gold)}
+.gift .num{font-size:10px;letter-spacing:2px;color:var(--gold)}
+.gift strong{display:block;font:400 22px Georgia,serif;margin:18px 0 6px}
+.gift small{color:var(--muted);font-size:11px}
+.gift .plus{position:absolute;right:16px;top:14px;font-size:22px;color:var(--gold)}
+.reveal{display:none;margin-top:14px;padding:24px;background:#e8e0d1;border:1px solid var(--gold);line-height:1.8;font-size:14px}
+.reveal.show{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.award{text-align:center;padding:40px 22px;background:#e9e1d2}
+.award .medal{font-size:34px;color:var(--gold)}
+.award h3{font:400 clamp(32px,7vw,54px) Georgia,serif;margin:14px 0}
+.award p{max-width:520px;margin:10px auto;line-height:1.7;font-size:13px}
+.letter{background:var(--white);padding:clamp(22px,5vw,42px)}
+.letter h3{font:italic 32px Georgia,serif;margin:0 0 20px}
+.letter p{font:16px/1.9 Georgia,serif}
+.signature{font:italic 24px Georgia,serif;color:#8c754e;margin-top:24px}
+.footer{padding:25px 0 10px;display:flex;justify-content:space-between;gap:15px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.backtop{color:var(--ink);text-decoration:none}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.confetti i{position:absolute;top:-15px;width:7px;height:12px;background:var(--gold);animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media(max-width:600px){.page{padding:16px}.cover{min-height:570px;padding-top:32px}.topline{font-size:8px;letter-spacing:1.4px}.news-grid{grid-template-columns:1fr}.report-grid{grid-template-columns:1fr 1fr}.gift-room{grid-template-columns:1fr 1fr}.gift{min-height:135px;padding:14px}.gift strong{font-size:18px}.footer{font-size:8px}.cover-bottom{align-items:center}.seal{width:70px;height:70px;font-size:10px}}
+@media(max-width:380px){.report-grid,.gift-room{grid-template-columns:1fr}.cover-bottom{align-items:flex-start;flex-direction:column}.seal{align-self:flex-end;margin-top:-65px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topline"><span>The Private Press · Special Edition</span><span>10 December 2026</span></div>
+  <header class="cover" id="top">
+    <div class="kicker">A birthday publication · Issue No. 019</div>
+    <div class="cover-main">
+      <div class="smallcaps">The birthday edition presents</div>
+      <h1>Fatima.<span>The 19th</span> Chapter.</h1>
+      <p class="subtitle">19 years of being unapologetically herself.</p>
+      <p class="smallcaps" style="margin-top:28px;color:#8c754e">Also known as · Baji Mehboba</p>
+    </div>
+    <div class="cover-bottom">
+      <div><div class="smallcaps">A special publication celebrating</div><p style="font:17px/1.5 Georgia,serif;max-width:390px;margin:9px 0 0">One funny, caring, ambitious and wonderfully unusual human.</p></div>
+      <div class="seal">EST.<br>YOUR<br>FAVOURITE<br>HUMAN</div>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head"><h2>Today's headlines</h2><span class="section-no">01 / Breaking news</span></div>
+    <div class="news-grid">
+      <article class="news-main">
+        <div class="smallcaps tag">Extra! Extra!</div>
+        <h3>Fatima officially turns 19!</h3>
+        <p>Local emergency contact celebrates another year of existence. Sources confirm that her combination of ambition, caring energy and questionable weirdness remains unmatched.</p>
+        <div class="smallcaps tag">More updates as she continues being iconic.</div>
+      </article>
+      <aside class="news-side">
+        <div><div class="smallcaps">The latest report</div><h4>Being ordinary was never part of her plan.</h4><p>Witnesses say she remains funny, caring and fully committed to her own plot.</p></div>
+        <div><div class="smallcaps">Editor's note</div><p>This publication is biased. The editor makes no attempt to hide it.</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Official personality report</h2><span class="section-no">02 / The facts</span></div>
+    <div class="report-grid">
+      <div class="report-card"><div class="label">Humour</div><strong>Naturally questionable.</strong></div>
+      <div class="report-card"><div class="label">Caring level</div><strong>Exceptionally high.</strong></div>
+      <div class="report-card"><div class="label">Emergency status</div><strong>First-call person.</strong></div>
+      <div class="report-card"><div class="label">Ambition</div><strong>Under investigation.</strong></div>
+      <div class="report-card"><div class="label">Weirdness</div><strong>Shared with the editor.</strong></div>
+      <div class="report-card"><div class="label">Authenticity</div><strong>No acting required.</strong></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>From the friendship archives</h2><span class="section-no">03 / Our little universe</span></div>
+    <div class="archive">
+      <div class="smallcaps" style="color:var(--gold)">A very important finding</div>
+      <h3>Two weird minds.<br>One unusual friendship.</h3>
+      <p>One of the best things about us is that we don't have to pretend. No acting sensible, no hiding the weirdness, no shrinking our dreams to look normal. We can be random, ambitious, honest and completely ourselves.</p>
+      <div class="pullquote">“The best part is that neither of us has to pretend.”</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>An exclusive interview</h2><span class="section-no">04 / The conversation</span></div>
+    <div class="interview">
+      <div class="qa"><div class="q">Q · What defines this unusual friendship?</div><p>Ambitious dreams, questionable weirdness and absolutely no need to act normal.</p></div>
+      <div class="qa"><div class="q">Q · What's the best thing about Fatima?</div><p>She's funny, caring and the kind of person you can count on.</p></div>
+      <div class="qa"><div class="q">Q · What is the friendship policy?</div><p>No pretending. Honest conversations, weird moments and very big dreams.</p></div>
+      <div class="qa"><div class="q">Q · Final verdict?</div><p>Keep the weirdness. Increase the ambition. Never become boring.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>The virtual gift room</h2><span class="section-no">05 / Open your gifts</span></div>
+    <p style="font:15px/1.7 Georgia,serif;color:var(--muted);margin-top:-10px;margin-bottom:22px">Four little envelopes from your equally unusual friend. Tap each one to open it.</p>
+    <div class="gift-room">
+      <button class="gift" data-gift="letter"><span class="num">GIFT Nº 01</span><span class="plus">+</span><strong>A tiny letter</strong><small>Something from the heart.</small></button>
+      <button class="gift" data-gift="notes"><span class="num">GIFT Nº 02</span><span class="plus">+</span><strong>Things I appreciate</strong><small>A short list. A long meaning.</small></button>
+      <button class="gift" data-gift="award"><span class="num">GIFT Nº 03</span><span class="plus">+</span><strong>Your official award</strong><small>Very serious business.</small></button>
+      <button class="gift" data-gift="wish"><span class="num">GIFT Nº 04</span><span class="plus">+</span><strong>A wish for 19</strong><small>A little hope for your next chapter.</small></button>
+    </div>
+    <div class="reveal" id="reveal" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <div class="award">
+      <div class="medal">✦</div>
+      <div class="smallcaps">The private press proudly presents</div>
+      <h3>The Emergency Person Award</h3>
+      <p>Presented to <strong>Fatima · Baji Mehboba</strong> for outstanding achievements in being caring, funny, dependable and wonderfully weird.</p>
+      <p class="smallcaps" style="color:#8c754e;margin-top:22px">Valid for a lifetime · Non-transferable</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>One last page</h2><span class="section-no">06 / From the editor</span></div>
+    <div class="letter">
+      <h3>Dear Baji Mehboba,</h3>
+      <p>Happy 19th birthday!</p>
+      <p>Another chapter, another year of you being your wonderfully unusual self. I hope you know how rare it is to have a friendship where neither person has to pretend. We can be weird, ambitious, random and honest — and that is something I genuinely treasure.</p>
+      <p>Thank you for being funny, caring and my emergency person. I hope this new chapter brings you bigger dreams, beautiful opportunities, growth, and plenty of reasons to laugh.</p>
+      <p>May Allah bless your life with happiness, barakah, good health, success and the kind of opportunities that make your heart grateful. May you always find the courage to go after what you want.</p>
+      <p>And please, never become normal. The world has enough normal people. 🤍</p>
+      <p class="signature">Your equally weird friend.</p>
+    </div>
+  </section>
+  <footer class="footer"><span>Printed with affection · 10.12.2026</span><a class="backtop" href="#top">Back to the cover ↑</a></footer>
+</div>
+<div class="confetti" id="confetti"></div>
+<script>
+const gifts = {
+ letter: `<strong>Dear Fatima,</strong><br><br>Some people make ordinary days feel lighter just by being themselves. You're one of those people. Keep being honest, caring, ambitious and wonderfully weird. I'm glad our friendship has room for all of it. Happy birthday. 🤍`,
+ notes: `<strong>Things worth appreciating about you:</strong><br><br>01 — You care, even when you make a joke out of everything.<br>02 — You bring your own kind of energy into a room.<br>03 — You're someone I can count on.<br>04 — You let this friendship be real, not performative.<br>05 — Your dreams deserve the space to grow.`,
+ award: `<strong>Congratulations, Baji Mehboba!</strong><br><br>You have officially been recognised as the Emergency Person of the Year. Your prize includes unlimited appreciation, lifetime membership in this weird friendship and absolutely no option to resign.`,
+ wish: `<strong>A wish for your nineteenth chapter:</strong><br><br>May you meet kind people, find doors opening at the right time, become proud of your own growth and never lose the courage to dream big. May Allah put goodness and barakah in every step ahead. Ameen.`
+};
+document.querySelectorAll('.gift').forEach(button => {
+ button.addEventListener('click', () => {
+   const panel = document.getElementById('reveal');
+   const key = button.dataset.gift;
+   const wasOpen = button.classList.contains('active');
+   document.querySelectorAll('.gift').forEach(b => { b.classList.remove('active'); b.querySelector('.plus').textContent='+'; });
+   if (wasOpen) { panel.classList.remove('show'); panel.innerHTML=''; return; }
+   button.classList.add('active'); button.querySelector('.plus').textContent='−';
+   panel.innerHTML = gifts[key]; panel.classList.add('show');
+ });
+});
+function celebrate(){
+ const holder=document.getElementById('confetti'); holder.innerHTML='';
+ for(let i=0;i<70;i++){
+   const bit=document.createElement('i');
+   bit.style.left=Math.random()*100+'%';
+   bit.style.animationDelay=Math.random()*.8+'s';
+   bit.style.transform='rotate('+Math.random()*360+'deg)';
+   holder.appendChild(bit);
+ }
+ setTimeout(()=>holder.innerHTML='',3800);
+}
+document.querySelector('.seal').addEventListener('click',celebrate);
+</script>
+</body>
+</html>
